@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211d29">
+<title>LUGHA – Apprendre les langues</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f3;color:#28242b;font-family:Arial,sans-serif}
+header{background:#211d29;color:white;padding:28px 22px 24px;border-radius:0 0 25px 25px}
+header small{color:#d9b9c8;letter-spacing:3px}
+h1{font-size:32px;margin:12px 0 5px}
+header p{color:#ddd;margin:0}
+main{max-width:650px;margin:auto;padding:20px}
+.tabs{display:flex;gap:10px;margin-bottom:20px}
+button{border:0;border-radius:13px;padding:13px 16px;font-size:15px;cursor:pointer}
+.tabs button{flex:1;background:#e9e4e6;color:#514650}
+.tabs button.active{background:#8c536e;color:white}
+.card{background:white;padding:20px;border-radius:19px;margin:13px 0;box-shadow:0 3px 15px #00000009}
+h2{font-size:21px;margin-top:5px}
+h3{margin-bottom:8px}
+.muted{color:#777;font-size:14px}
+.word{font-size:25px;font-weight:bold;color:#8c536e;margin:12px 0}
+.arabic{font-size:25px;text-align:right}
+button.primary{background:#8c536e;color:white;width:100%;margin-top:12px}
+button.option{background:#f1ecef;width:100%;text-align:left;margin:6px 0}
+button.option:focus{outline:2px solid #8c536e}
+.progress{height:9px;background:#eee;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:#8c536e;width:0}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px}
+#feedback{font-weight:bold;margin-top:12px}
+footer{text-align:center;color:#999;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<small>TON APPRENTISSAGE DES LANGUES</small>
+<h1>LUGHA.</h1>
+<p>Une langue à la fois, un mot après l'autre.</p>
+</header>
+<main>
+<div class="card">
+  <p class="muted">TON OBJECTIF QUOTIDIEN</p>
+  <h2>30 minutes par jour</h2>
+  <div class="progress"><div id="bar"></div></div>
+  <p class="muted" id="stats">0 leçon terminée</p>
+</div>
+
+<div class="tabs">
+<button id="kabyle" class="active" onclick="choose('kabyle')">Kabyle</button>
+<button id="darija" onclick="choose('darija')">Darija</button>
+</div>
+
+<div class="card">
+<p class="muted" id="level">PARCOURS KABYLE · TIZI-OUZOU</p>
+<h2 id="welcome">Azul !</h2>
+<p id="intro">Bienvenue dans ton parcours d'apprentissage.</p>
+</div>
+
+<div class="card">
+<p class="muted">TA LEÇON DU JOUR</p>
+<h2 id="lessonTitle">Les salutations</h2>
+<div class="word" id="word">Azul</div>
+<p id="translation">Bonjour / Salut</p>
+<p class="arabic" id="script"></p>
+<p class="muted" id="note">Écriture latine : à mémoriser.</p>
+<button class="primary" onclick="nextLesson()">Leçon suivante →</button>
+</div>
+
+<div class="card">
+<p class="muted">ENTRAÎNEMENT</p>
+<h2>Teste tes connaissances</h2>
+<p id="question">Que signifie « Azul » ?</p>
+<div id="answers"></div>
+<p id="feedback"></p>
+<button class="primary" onclick="newQuiz()">Nouvelle question</button>
+</div>
+
+<div class="card">
+<p class="muted">TON PARCOURS</p>
+<h2 id="count">0 leçon terminée</h2>
+<p class="muted">Continue régulièrement pour progresser.</p>
+</div>
+</main>
+<footer>LUGHA · Apprendre avec plaisir</footer>
+
+<script>
+const data={
+kabyle:{
+level:"PARCOURS KABYLE · TIZI-OUZOU",
+welcome:"Azul !",
+intro:"Découvre et enrichis ton kabyle, à ton rythme.",
+lessons:[
+{title:"Les salutations",word:"Azul",translation:"Bonjour / Salut",script:"ⴰⵣⵓⵍ",note:"Une salutation courante."},
+{title:"Remercier",word:"Tanemmirt",translation:"Merci",script:"ⵜⴰⵏⴻⵎⵎⵉⵔⵜ",note:"Pour remercier quelqu'un."},
+{title:"Comment vas-tu ?",word:"Amek i telliḍ ?",translation:"Comment vas-tu ?",script:"ⴰⵎⴻⴽ ⵉ ⵜⴻⵍⵍⵉⴹ ؟",note:"Une question courante."},
+{title:"Oui et non",word:"Ih / Ala",translation:"Oui / Non",script:"ⵉⵀ / ⴰⵍⴰ",note:"Deux réponses utiles."},
+{title:"La famille",word:"Baba",translation:"Papa",script:"ⴱⴰⴱⴰ",note:"Un mot du quotidien."}
+],
+quiz:[
+{q:"Que signifie « Tanemmirt » ?",a:["Merci","Bonjour","Au revoir"],correct:0},
+{q:"Comment dit-on « Bonjour » ?",a:["Ala","Azul","Baba"],correct:1},
+{q:"Que signifie « Ih » ?",a:["Non","Merci","Oui"],correct:2},
+{q:"Que signifie « Baba » ?",a:["Papa","Maman","Frère"],correct:0}
+]},
+darija:{
+level:"PARCOURS DARIJA · MAROC",
+welcome:"Salam !",
+intro:"Apprends à parler naturellement dans les situations du quotidien.",
+lessons:[
+{title:"Les salutations",word:"Salam",translation:"Bonjour / Salut",script:"سلام",note:"Salutation très courante."},
+{title:"Comment ça va ?",word:"Labas ?",translation:"Ça va ?",script:"لاباس؟",note:"Expression utilisée dans tout le Maroc."},
+{title:"Remercier",word:"Shukran",translation:"Merci",script:"شكرا",note:"Pour remercier quelqu'un."},
+{title:"Exprimer un souhait",word:"Bghit",translation:"Je veux",script:"بغيت",note:"Très utile pour demander quelque chose."},
+{title:"Demander le prix",word:"Bshhal hada ?",translation:"Combien coûte ceci ?",script:"بشحال هادا؟",note:"Pour faire des achats."}
+],
+quiz:[
+{q:"Que signifie « Labas ? » ?",a:["Ça va ?","Merci","Au revoir"],correct:0},
+{q:"Comment dit-on « Merci » ?",a:["Bghit","Shukran","Salam"],correct:1},
+{q:"Que signifie « Bghit » ?",a:["Je pars","Je veux","Je sais"],correct:1},
+{q:"Comment demander le prix ?",a:["Bshhal hada ?","Labas ?","Salam"],correct:0}
+]}
+};
+
+let lang="kabyle";
+let index=0;
+let done=JSON.parse(localStorage.getItem("lughaDone")||"{}");
+let quizIndex=0;
+
+function choose(l){
+lang=l;index=0;
+document.getElementById("kabyle").classList.toggle("active",l==="kabyle");
+document.getElementById("darija").classList.toggle("active",l==="darija");
+render();
+}
+function render(){
+let d=data[lang],l=d.lessons[index];
+document.getElementById("level").textContent=d.level;
+document.getElementById("welcome").textContent=d.welcome;
+document.getElementById("intro").textContent=d.intro;
+document.getElementById("lessonTitle").textContent=l.title;
+document.getElementById("word").textContent=l.word;
+document.getElementById("translation").textContent=l.translation;
+document.getElementById("script").textContent=l.script;
+document.getElementById("note").textContent=l.note+" L'écriture traditionnelle est facultative.";
+updateStats();
+newQuiz();
+}
+function nextLesson(){
+index=(index+1)%data[lang].lessons.length;
+done[lang]=Math.max(done[lang]||0,index+1);
+localStorage.setItem("lughaDone",JSON.stringify(done));
+render();
+}
+function updateStats(){
+let n=(done.kabyle||0)+(done.darija||0);
+document.getElementById("count").textContent=n+" leçon(s) terminée(s)";
+document.getElementById("stats").textContent=n+" leçon(s) terminée(s)";
+document.getElementById("bar").style.width=Math.min(100,n/10*100)+"%";
+}
+function newQuiz(){
+let qs=data[lang].quiz;
+let q=qs[quizIndex%qs.length];
+quizIndex++;
+document.getElementById("question").textContent=q.q;
+document.getElementById("feedback").textContent="";
+let area=document.getElementById("answers");
+area.innerHTML="";
+q.a.forEach((a,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.textContent=a;
+b.onclick=()=>{
+document.getElementById("feedback").textContent=
+i===q.correct?"✓ Bravo, bonne réponse !":"Pas tout à fait. Réessaie !";
+document.getElementById("feedback").style.color=
+i===q.correct?"#347b50":"#a34b4b";
+};
+area.appendChild(b);
+});
+}
+render();
+</script>
+</body>
+</html>
