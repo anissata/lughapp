@@ -3,194 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#211d29">
+<meta name="theme-color" content="#f7edf0">
 <title>LUGHA — Apprendre les langues</title>
 <style>
-:root{--ink:#211d29;--muted:#77717a;--rose:#a65f7e;--rose2:#f4e8ee;--paper:#faf8f7;--card:#fff;--line:#eee8eb;--green:#347b59;--gold:#bd914b}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-button,input{font:inherit}button{cursor:pointer}
-.top{background:var(--ink);color:#fff;padding:25px 20px 22px;border-radius:0 0 26px 26px}
-.topline{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:auto}
-.brand{font-size:13px;letter-spacing:4px;color:#e5b9ca;font-weight:800}
-.pill{border:1px solid #ffffff35;border-radius:30px;padding:7px 11px;color:#fff;font-size:12px}
-.top h1{font-size:31px;letter-spacing:1px;margin:20px auto 5px;max-width:760px}
-.top p{margin:0 auto;color:#d9d2d8;font-size:14px;max-width:760px}
-main{max-width:760px;margin:auto;padding:18px 16px 100px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:4px 0 18px}
-.tab{border:0;background:#eee9ec;color:#615761;border-radius:13px;padding:11px 4px;font-size:12px;font-weight:700}
-.tab.active{background:var(--ink);color:white}
-.langswitch{display:flex;gap:9px;margin:12px 0 16px}
-.lang{flex:1;border:1px solid var(--line);background:#fff;border-radius:15px;padding:13px;text-align:left;color:var(--ink)}
-.lang.active{border:2px solid var(--rose);background:var(--rose2);padding:12px}
-.lang strong{display:block;font-size:14px}.lang small{color:var(--muted);font-size:11px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:17px;margin:12px 0;box-shadow:0 4px 18px #2a172008}
-.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--rose);font-weight:800;text-transform:uppercase}
-h2{font-size:21px;margin:8px 0 7px}h3{font-size:16px;margin:5px 0 7px}
-p{line-height:1.5}.muted{color:var(--muted);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}
-.stat{background:#f8f4f6;border-radius:14px;padding:12px 9px;text-align:center}
-.stat b{display:block;font-size:21px}.stat span{font-size:10px;color:var(--muted)}
-.progress{height:8px;background:#eee9ec;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--rose);border-radius:20px;width:0}
-.btn{border:0;border-radius:13px;padding:13px 16px;background:var(--rose);color:white;font-weight:700;width:100%;margin-top:9px}
-.btn.secondary{background:var(--rose2);color:#75445b}.btn.dark{background:var(--ink)}
-.btn.ghost{background:#f4f1f2;color:var(--ink)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{border:1px solid var(--line);border-radius:15px;background:#fff;padding:14px;text-align:left;color:var(--ink)}
-.tile b{display:block;margin:5px 0}.tile small{color:var(--muted)}
-.lesson{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
-.lesson:last-child{border:0}.num{width:34px;height:34px;border-radius:11px;background:var(--rose2);color:#824d66;display:grid;place-items:center;font-weight:800;flex-shrink:0}
-.lesson .desc{flex:1}.lesson button{border:0;border-radius:10px;background:#f4eff2;color:#75445b;padding:9px 11px;font-weight:700;font-size:12px}
-.word{font-size:27px;font-weight:800;color:var(--rose);margin:12px 0 4px;line-height:1.3}
-.trans{font-size:17px;margin:0 0 8px}.script{font-size:23px;text-align:right;color:#777;background:#faf7f8;border-radius:12px;padding:9px 12px;margin-top:12px}
-.note{font-size:12px;color:var(--muted);margin-top:8px}
-.answer{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:white;padding:13px;margin:8px 0;color:var(--ink)}
-.answer:active,.answer.selected{border-color:var(--rose);background:var(--rose2)}
-.feedback{font-weight:700;font-size:14px;min-height:22px;margin:10px 0}
-input[type=text]{width:100%;border:1px solid #ddd3d9;border-radius:12px;padding:14px;margin:8px 0;background:white}
-.hidden{display:none!important}.tag{display:inline-block;border-radius:20px;padding:5px 9px;background:#f4edf1;color:#78475f;font-size:11px;font-weight:700}
-.footer{text-align:center;color:#aaa;font-size:11px;padding:20px}
-.smallbtn{border:0;background:none;color:var(--rose);font-weight:700;padding:8px 0}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-@media(min-width:650px){main{padding-top:25px}.top{padding-top:30px}.tab{font-size:14px}.card{padding:21px}}
+:root{--ink:#292329;--muted:#817780;--rose:#bd718c;--rose2:#f3dfe7;--paper:#fffafc;--line:#eadde3;--green:#557c68;--gold:#b58a4b}
+*{box-sizing:border-box}body{margin:0;background:#f8f3f5;color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:760px;margin:auto;min-height:100vh;background:var(--paper);padding-bottom:90px}.top{padding:22px 20px 14px;background:linear-gradient(135deg,#f8e9ee,#fff9fb)}.brand{font-family:Georgia,serif;font-size:31px;letter-spacing:5px;color:#7e465c}.sub{color:var(--muted);font-size:12px;letter-spacing:1px;margin-top:3px}.welcome{margin-top:22px;font:24px Georgia,serif}.welcome small{display:block;font:13px -apple-system,sans-serif;color:var(--muted);margin-top:6px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#ffffffc9;border:1px solid #f0e2e8;border-radius:15px;padding:12px}.stat b{display:block;font-size:21px;color:#8e5269}.stat span{font-size:11px;color:var(--muted)}main{padding:18px}.section-title{font:22px Georgia,serif;margin:4px 0 12px}.muted{color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 4px 18px #5b35420a}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{display:inline-block;background:var(--rose2);color:#854c63;border-radius:30px;padding:6px 10px;font-size:11px}.primary{background:#985b73;color:white;padding:12px 17px;border-radius:12px;font-weight:600}.secondary{background:#f5e8ed;color:#814a61;padding:10px 13px;border-radius:11px;font-weight:600}.ghost{background:transparent;color:#8a5368;padding:8px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;text-align:left;min-height:104px;color:var(--ink)}.tile strong{display:block;margin:7px 0 4px}.tile span{font-size:12px;color:var(--muted)}.bar{height:8px;background:#f1e7eb;border-radius:20px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--rose);border-radius:20px}.tabs{position:fixed;bottom:0;left:0;right:0;max-width:760px;margin:auto;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.tabs button{background:transparent;color:#8c8188;font-size:10px;padding:5px 1px}.tabs button.active{color:#985b73;font-weight:700}.tabs .ico{font-size:19px;display:block;margin-bottom:3px}.lesson{border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0;background:white}.lesson h3{margin:0 0 5px;font-size:16px}.word{font:24px Georgia,serif;color:#8e5269}.arabic{font-size:22px;direction:rtl}.choice{display:block;width:100%;text-align:left;padding:13px;border:1px solid var(--line);border-radius:12px;background:white;margin:8px 0}.choice.correct{border-color:#6b9b7e;background:#edf6f0}.choice.wrong{border-color:#c77a7a;background:#fff0f0}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;margin:7px 0}.hidden{display:none!important}.progress{font-size:12px;color:var(--muted)}.flash{background:#fbf0f4;border-radius:16px;padding:22px;text-align:center;margin:15px 0}.flash .word{font-size:32px}.small{font-size:12px}.tag{font-size:11px;color:var(--green)}.bottom-space{height:15px}a{color:#92536b}
 </style>
 </head>
-<body>
+<body><div class="app">
 <header class="top">
- <div class="topline"><div class="brand">LUGHA</div><div class="pill">✦ Ton espace langues</div></div>
- <h1>Apprends à parler avec confiance.</h1>
- <p>Kabyle de Tizi-Ouzou · Darija marocaine</p>
-</header>
-<main>
- <nav class="tabs" aria-label="Navigation">
-  <button class="tab active" data-page="home">Accueil</button>
-  <button class="tab" data-page="learn">Apprendre</button>
-  <button class="tab" data-page="review">Réviser</button>
-  <button class="tab" data-page="profile">Mon suivi</button>
- </nav>
- <div class="langswitch">
-  <button class="lang active" id="pick-kabyle"><strong>ⵣ Kabyle</strong><small>Tizi-Ouzou</small></button>
-  <button class="lang" id="pick-darija"><strong>دارجة Darija</strong><small>Maroc · mix régional</small></button>
+ <div class="brand">LUGHA</div><div class="sub">LES LANGUES, AU QUOTIDIEN</div>
+ <div class="welcome" id="greeting">Azul ! Bienvenue 👋<small>Ton espace d’apprentissage personnel</small></div>
+ <div class="stats">
+  <div class="stat"><b id="streak">0 🔥</b><span>jours de suite</span></div>
+  <div class="stat"><b id="learned">0</b><span>mots appris</span></div>
+  <div class="stat"><b id="minutes">0 min</b><span>cette semaine</span></div>
  </div>
-
- <section id="page-home">
-  <div class="card">
-   <div class="row"><span class="eyebrow">Ton objectif quotidien</span><span class="tag">30 min / jour</span></div>
-   <h2>Un petit pas chaque jour.</h2>
-   <div class="stats">
-    <div class="stat"><b id="xp">0</b><span>POINTS XP</span></div>
-    <div class="stat"><b id="done-count">0</b><span>LEÇONS FINIES</span></div>
-    <div class="stat"><b id="streak">0</b><span>JOURS ACTIFS</span></div>
-   </div>
-   <div class="row"><span class="muted">Progression du parcours</span><b id="percent">0%</b></div>
-   <div class="progress"><i id="home-progress"></i></div>
-   <button class="btn" id="continue-btn">Continuer mon apprentissage →</button>
-  </div>
-  <div class="grid">
-   <button class="tile" id="home-learn"><span class="eyebrow">01 · Parcours</span><b>Mes leçons</b><small>Vocabulaire et phrases utiles</small></button>
-   <button class="tile" id="home-review"><span class="eyebrow">02 · Mémoire</span><b>Mes révisions</b><small>Retenir les mots durablement</small></button>
-  </div>
-  <div class="card"><span class="eyebrow">Conseil du jour</span><h3>Apprends à voix haute.</h3><p class="muted">Lis les phrases en alphabet latin, répète-les plusieurs fois et essaie de les réutiliser dans une situation réelle.</p></div>
- </section>
-
- <section id="page-learn" class="hidden">
-  <div class="card"><span class="eyebrow">Ton programme</span><h2 id="course-title">Les bases</h2><p class="muted" id="course-subtitle">Commence par les expressions essentielles du quotidien.</p><div id="lesson-list"></div></div>
- </section>
-
- <section id="page-lesson" class="hidden">
-  <button class="smallbtn" id="back-lessons">← Retour aux leçons</button>
-  <div class="card">
-   <span class="eyebrow" id="lesson-step">LEÇON 1</span>
-   <h2 id="lesson-name">Les salutations</h2>
-   <p class="muted" id="lesson-intro"></p>
-   <div id="vocab"></div>
-   <button class="btn secondary" id="toggle-script">Afficher / masquer l’écriture traditionnelle</button>
-   <p class="muted">L’écriture traditionnelle est facultative : elle n’est jamais demandée dans les exercices.</p>
-   <button class="btn" id="start-exercise">Faire l’exercice →</button>
-  </div>
- </section>
-
- <section id="page-exercise" class="hidden">
-  <button class="smallbtn" id="back-lesson">← Retour à la leçon</button>
-  <div class="card">
-   <span class="eyebrow">À toi de jouer</span>
-   <h2 id="exercise-question">Que signifie ce mot ?</h2>
-   <div id="exercise-area"></div>
-   <div class="feedback" id="exercise-feedback"></div>
-   <button class="btn hidden" id="next-exercise">Continuer →</button>
-  </div>
- </section>
-
- <section id="page-review" class="hidden">
-  <div class="card"><span class="eyebrow">Révision intelligente</span><h2>Les mots à retenir</h2><p class="muted">Revois les mots déjà étudiés. Essaie de retrouver leur sens avant de regarder la réponse.</p><div id="review-area"></div></div>
- </section>
-
- <section id="page-profile" class="hidden">
-  <div class="card"><span class="eyebrow">Ton évolution</span><h2>Mon suivi</h2>
-   <div class="stats"><div class="stat"><b id="profile-xp">0</b><span>XP</span></div><div class="stat"><b id="profile-done">0</b><span>LEÇONS</span></div><div class="stat"><b id="profile-streak">0</b><span>JOURS</span></div></div>
-   <h3>Mes parcours</h3><p class="muted" id="profile-k">Kabyle : 0 leçon terminée</p><div class="progress"><i id="progress-k"></i></div>
-   <p class="muted" id="profile-d">Darija : 0 leçon terminée</p><div class="progress"><i id="progress-d"></i></div>
-   <button class="btn ghost" id="reset">Réinitialiser ma progression</button>
-  </div>
- </section>
- <div class="footer">LUGHA · Une création personnelle pour apprendre chaque jour.</div>
-</main>
+</header>
+<main id="view"></main>
+<nav class="tabs">
+ <button data-tab="home" class="active"><span class="ico">⌂</span>Accueil</button>
+ <button data-tab="courses"><span class="ico">▤</span>Cours</button>
+ <button data-tab="practice"><span class="ico">✦</span>Exercices</button>
+ <button data-tab="dictionary"><span class="ico">⌕</span>Dictionnaire</button>
+ <button data-tab="profile"><span class="ico">◉</span>Profil</button>
+</nav>
+</div>
 <script>
-const courses={
- kabyle:{title:"Kabyle de Tizi-Ouzou",subtitle:"Bases et expressions du quotidien · alphabet latin",lessons:[
- {title:"Saluer et prendre des nouvelles",intro:"Les salutations les plus utiles pour commencer une conversation.",words:[
- ["Azul","Bonjour / Salut","ⴰⵣⵓⵍ"],["Amek i telliḍ ?","Comment vas-tu ?","ⴰⵎⴻⴽ ⵉ ⵜⴻⵍⵍⵉⴹ ؟"],["Labas ?","Ça va ? (emprunt courant, selon les usages)",""]
- ],q:"Que signifie « Azul » ?",opts:["Bonjour / Salut","Merci","À demain"],correct:0},
- {title:"Remercier et répondre",intro:"Savoir remercier et répondre poliment.",words:[
- ["Tanemmirt","Merci","ⵜⴰⵏⴻⵎⵎⵉⵔⵜ"],["Ih","Oui","ⵉⵀ"],["Ala","Non","ⴰⵍⴰ"]
- ],q:"Quel mot signifie « merci » ?",opts:["Ala","Tanemmirt","Ih"],correct:1},
- {title:"La famille",intro:"Quelques mots pour parler de ses proches.",words:[
- ["Baba","Papa","ⴱⴰⴱⴰ"],["Yemma","Maman","ⵢⴻⵎⵎⴰ"],["Gma","Mon frère (forme courante)","ⴳⵎⴰ"]
- ],q:"Comment dit-on « maman » ?",opts:["Yemma","Baba","Tanemmirt"],correct:0},
- {title:"Parler de soi",intro:"Commencer à se présenter simplement.",words:[
- ["Nekk","Moi / je","ⵏⴻⴽⴽ"],["Isem","Nom","ⵉⵙⴻⵎ"],["Isem-ik","Ton nom (à un homme)","ⵉⵙⴻⵎ-ⵉⴽ"]
- ],q:"Que signifie « Nekk » ?",opts:["Toi","Moi / je","Lui"],correct:1},
- {title:"Les mots du quotidien",intro:"Des mots courts à reconnaître et à réutiliser.",words:[
- ["Axxam","Maison","ⴰⵅⵅⴰⵎ"],["Aman","Eau","ⴰⵎⴰⵏ"],["Aɣrum","Pain","ⴰⵖⵔⵓⵎ"]
- ],q:"Quel mot signifie « eau » ?",opts:["Axxam","Aman","Aɣrum"],correct:1}
- ]},
- darija:{title:"Darija marocaine",subtitle:"Débuter avec des expressions naturelles du Maroc · alphabet latin",lessons:[
- {title:"Saluer et prendre des nouvelles",intro:"Les expressions indispensables pour commencer à parler.",words:[
- ["Salam","Bonjour / Salut","سلام"],["Labas ?","Ça va ?","لاباس؟"],["Labas, hamdullah","Ça va, Dieu merci","لاباس الحمد لله"]
- ],q:"Que signifie « Labas ? » ?",opts:["Ça va ?","Où vas-tu ?","Merci"],correct:0},
- {title:"Dire merci et s’excuser",intro:"Des expressions simples pour être poli au quotidien.",words:[
- ["Shukran","Merci","شكرا"],["Afak","S’il te plaît / s’il vous plaît","عافاك"],["Smeḥ liya","Excuse-moi","سمح ليا"]
- ],q:"Comment dit-on « s’il te plaît » ?",opts:["Shukran","Afak","Salam"],correct:1},
- {title:"Dire ce que l’on veut",intro:"Une structure très pratique pour demander quelque chose.",words:[
- ["Bghit","Je veux","بغيت"],["Ma bghitsh","Je ne veux pas","ما بغيتش"],["Bghit lma","Je veux de l’eau","بغيت الما"]
- ],q:"Que signifie « Bghit » ?",opts:["Je veux","Je sais","Je pars"],correct:0},
- {title:"Faire des achats",intro:"Quelques phrases pratiques au marché ou dans un magasin.",words:[
- ["Bshhal hada ?","Combien coûte ceci ?","بشحال هادا؟"],["Ghali","C’est cher","غالي"],["Rkhis","Pas cher","رخيص"]
- ],q:"Comment demander le prix ?",opts:["Labas ?","Bshhal hada ?","Shukran"],correct:1},
- {title:"Parler de la famille",intro:"Des mots courants pour parler de ses proches.",words:[
- ["Mama","Maman","ماما"],["Baba","Papa","بابا"],["Khouya","Mon frère","خويا"]
- ],q:"Que signifie « Khouya » ?",opts:["Ma sœur","Mon frère","Mon père"],correct:1}
- ]}
-};
-let state=JSON.parse(localStorage.getItem("lugha_v2")||'{"lang":"kabyle","xp":0,"done":{"kabyle":[],"darija":[]},"seen":[],"activeDays":[],"lastDay":""}');
-let lang=state.lang||"kabyle",currentLesson=0,exerciseDone=false,scriptShown=false,reviewIndex=0;
-function save(){localStorage.setItem("lugha_v2",JSON.stringify(state));}
-function dayKey(){return new Date().toISOString().slice(0,10)}
-function markActive(){let d=dayKey();if(!state.activeDays.includes(d))state.activeDays.push(d);state.lastDay=d;save();}
-function page(name){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById("page-"+name).classList.remove("hidden");document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.page===name));if(name==="home")stats();if(name==="learn")renderLessons();if(name==="review")renderReview();if(name==="profile")stats();}
-function setLang(l){lang=l;state.lang=l;save();document.getElementById("pick-kabyle").classList.toggle("active",l==="kabyle");document.getElementById("pick-darija").classList.toggle("active",l==="darija");document.getElementById("course-title").textContent=courses[l].title;document.getElementById("course-subtitle").textContent=courses[l].subtitle;stats();renderLessons();}
-function stats(){let all=state.done.kabyle.length+state.done.darija.length;let pct=Math.round(all/10*100);document.getElementById("xp").textContent=state.xp;document.getElementById("done-count").textContent=all;document.getElementById("streak").textContent=state.activeDays.length;document.getElementById("percent").textContent=pct+"%";document.getElementById("home-progress").style.width=pct+"%";document.getElementById("profile-xp").textContent=state.xp;document.getElementById("profile-done").textContent=all;document.getElementById("profile-streak").textContent=state.activeDays.length;document.getElementById("profile-k").textContent="Kabyle : "+state.done.kabyle.length+" leçon(s) terminée(s)";document.getElementById("profile-d").textContent="Darija : "+state.done.darija.length+" leçon(s) terminée(s)";document.getElementById("progress-k").style.width=(state.done.kabyle.length/5*100)+"%";document.getElementById("progress-d").style.width=(state.done.darija.length/5*100)+"%";}
-function renderLessons(){let c=courses[lang];document.getElementById("course-title").textContent=c.title;document.getElementById("course-subtitle").textContent=c.subtitle;let box=document.getElementById("lesson-list");box.innerHTML="";c.lessons.forEach((l,i)=>{let done=state.done[lang].includes(i);let el=document.createElement("div");el.className="lesson";el.innerHTML='<div class="num">'+(done?'✓':String(i+1).padStart(2,"0"))+'</div><div class="desc"><b>'+l.title+'</b><div class="muted">Leçon '+(i+1)+' · 5 à 10 min</div></div><button> '+(done?'Revoir':'Commencer')+' </button>';el.querySelector("button").onclick=()=>openLesson(i);box.appendChild(el);});}
-function openLesson(i){currentLesson=i;scriptShown=false;let l=courses[lang].lessons[i];document.getElementById("lesson-step").textContent="LEÇON "+(i+1)+" · "+(lang==="kabyle"?"KABYLE":"DARIJA");document.getElementById("lesson-name").textContent=l.title;document.getElementById("lesson-intro").textContent=l.intro;let v=document.getElementById("vocab");v.innerHTML="";l.words.forEach(w=>{let el=document.createElement("div");el.className="card";el.style.margin="10px 0";el.innerHTML='<div class="word"></div><p class="trans"></p><div class="script hidden"></div>';el.querySelector(".word").textContent=w[0];el.querySelector(".trans").textContent=w[1];el.querySelector(".script").textContent=w[2]||"Écriture traditionnelle non renseignée";v.appendChild(el);});page("lesson");}
-function toggleScript(){scriptShown=!scriptShown;document.querySelectorAll("#vocab .script").forEach(x=>x.classList.toggle("hidden",!scriptShown));}
-function startExercise(){let l=courses[lang].lessons[currentLesson];exerciseDone=false;document.getElementById("exercise-question").textContent=l.q;let area=document.getElementById("exercise-area");area.innerHTML="";l.opts.forEach((o,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=o;b.onclick=()=>checkAnswer(i);area.appendChild(b);});document.getElementById("exercise-feedback").textContent="";document.getElementById("next-exercise").classList.add("hidden");page("exercise");}
-function checkAnswer(i){if(exerciseDone)return;exerciseDone=true;let l=courses[lang].lessons[currentLesson];let correct=i===l.correct;document.getElementById("exercise-feedback").textContent=correct?"✓ Bravo ! Bonne réponse. +20 XP":"Pas tout à fait. La bonne réponse est : "+l.opts[l.correct];document.getElementById("exercise-feedback").style.color=correct?"var(--green)":"#a34b4b";if(correct){state.xp+=20;markActive();}if(!state.done[lang].includes(currentLesson)){state.done[lang].push(currentLesson);if(!correct)state.xp+=5;}let word=l.words[0][0];if(!state.seen.some(x=>x.lang===lang&&x.word===word))state.seen.push({lang,word,meaning:l.words[0][1]});save();stats();document.getElementById("next-exercise").classList.remove("hidden");document.querySelectorAll(".answer").forEach((b,j)=>{b.disabled=true;if(j===l.correct)b.style.borderColor="var(--green)";});}
-function renderReview(){let box=document.getElementById("review-area");box.innerHTML="";let words=state.seen;if(!words.length){box.innerHTML='<p class="muted">Tes mots étudiés apparaîtront ici après tes premières leçons. Commence par un parcours !</p>';return;}if(reviewIndex>=words.length)reviewIndex=0;let w=words[reviewIndex];let el=document.createElement("div");el.className="card";el.innerHTML='<span class="eyebrow">CARTE '+(reviewIndex+1)+' / '+words.length+'</span><div class="word"></div><p class="muted">Essaie de retrouver la traduction avant de la révéler.</p><button class="btn secondary" id="reveal">Voir la traduction</button><p id="meaning" class="trans hidden"></p><button class="btn" id="review-next">Mot suivant →</button>';el.querySelector(".word").textContent=w.word;el.querySelector("#meaning").textContent=w.meaning;el.querySelector("#reveal").onclick=()=>el.querySelector("#meaning").classList.remove("hidden");el.querySelector("#review-next").onclick=()=>{reviewIndex=(reviewIndex+1)%words.length;renderReview();};box.appendChild(el);}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>page(b.dataset.page));
-document.getElementById("pick-kabyle").onclick=()=>setLang("kabyle");document.getElementById("pick-darija").onclick=()=>setLang("darija");
-document.getElementById("home-learn").onclick=()=>page("learn");document.getElementById("home-review").onclick=()=>page("review");document.getElementById("continue-btn").onclick=()=>page("learn");
-document.getElementById("back-lessons").onclick=()=>page("learn");document.getElementById("back-lesson").onclick=()=>page("lesson");document.getElementById("toggle-script").onclick=toggleScript;document.getElementById("start-exercise").onclick=startExercise;
-document.getElementById("next-exercise").onclick=()=>{let next=(currentLesson+1)%courses[lang].lessons.length;openLesson(next);};document.getElementById("reset").onclick=()=>{if(confirm("Effacer toute ta progression sur cet appareil ?")){state={lang:"kabyle",xp:0,done:{kabyle:[],darija:[]},seen:[],activeDays:[],lastDay:""};save();stats();page("home");}};
-setLang(lang);stats();
-</script>
-</body>
-</html>
+const lessons = {
+ kabyle:[
+  {title:"Les salutations",level:"Débutant",words:[["Azul","Bonjour"],["Mekki telliḍ ?","Comment vas-tu ?"],["Labas","Ça va"],["Tanemmirt","Merci"],["Ar tufat","À bientôt"],["Ih","Oui"],["Ala","Non"]]},
+  {title:"Se présenter",level:"Débutant",words:[["Nekk d…","Je suis…"],["Isem-iw…","Mon prénom est…"],["Anida telliḍ ?","Où es-tu ?"],["D acu-t isem-ik ?","Comment t’appelles-tu ?"]]},
+  {title:"La famille",level:"Débutant",words:[["Baba","Papa"],["Yemma","Maman"],["Gma","Mon frère"],["Ultma","Ma sœur"],["Axxam","La maison"]]},
+  {title:"Au quotidien",level:"Débutant",words:[["Aman","Eau"],["Aɣrum","Pain"],["Taddart","Village"],["Ass","Jour"],["Tura","Maintenant"]]},
+  {title:"Les nombres",level:"Débutant",words:[["Yiwen","Un"],["Sin","Deux"],["Kraḍ","Trois"],["Kuẓ","Quatre"],["Semmus","Cinq"]]},
+  {title:"Petites phrases",level:"Intermédiaire",words:[["Bɣiɣ ad ruḥeɣ","Je veux partir"],["Ur ssineɣ ara","Je ne sais pas"],["Mačči d ameɣnas","Ce n’est pas grave"]]}
+ ],
+ darija:[
+  {title:"Saluer et répondre",level:"Débutant",words:[["سلام (salam)","Bonjour / paix"],["لاباس؟ (labas?)","Ça va ?"],["الحمد لله (hamdullah)","Dieu merci"],["شكرا (shukran)","Merci"],["بسلامة (bslama)","Au revoir"]]},
+  {title:"Se présenter",level:"Débutant",words:[["سميتي… (smiti…)","Je m’appelle…"],["أنا من… (ana men…)","Je viens de…"],["فين؟ (fin?)","Où ?"],["شحال؟ (shhal?)","Combien ?"]]},
+  {title:"La famille",level:"Débutant",words:[["ماما (mama)","Maman"],["بابا (baba)","Papa"],["خويا (khouya)","Mon frère"],["ختي (khti)","Ma sœur"]]},
+  {title:"Au marché",level:"Débutant",words:[["بغيت (bghit)","Je voudrais"],["بشحال؟ (bshhal?)","C’est combien ?"],["غالي (ghali)","Cher"],["رخيص (rkhis)","Pas cher"]]},
+  {title:"Au quotidien",level:"Intermédiaire",words:[["دابا (daba)","Maintenant"],["غدا (ghdda)","Demain"],["علاش؟ (3lash?)","Pourquoi ?"],["ما فهمتش (ma fhemtsh)","Je n’ai pas compris"]]}
+ ]};
+let data=JSON.parse(localStorage.getItem("lughaData")||'{"done":[],"known":[],"favorites":[],"minutes":0,"streak":0,"last":"","goal":30,"name":"","lang":"kabyle","level":"Débutant"}');
+function save(){localStorage.setItem("lughaData",JSON.stringify(data));refreshStats()}
+function refreshStats(){document.getElementById("streak").textContent=data.streak+" 🔥";document.getElementById("learned").textContent=data.known.length;document.getElementById("minutes").textContent=data.minutes+" min"}
+function words(){return lessons[data.lang].flatMap((l,li)=>l.words.map((w,wi)=>({native:w[0],fr:w[1],lesson:l.title,li,wi})))}
+function setTab(tab){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));({home, courses, practice, dictionary, profile})[tab]()}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function home(){let total=lessons[data.lang].reduce((n,l)=>n+l.words.length,0);document.getElementById("view").innerHTML=`
+ <div class="row"><div><div class="section-title">Ton apprentissage</div><div class="muted small">Un peu chaque jour, à ton rythme.</div></div><span class="pill">${data.lang==="kabyle"?"Kabyle · Tizi":"Darija · Maroc"}</span></div>
+ <div class="panel"><div class="row"><b>Objectif quotidien</b><span>${data.goal} min / jour</span></div><div class="bar"><i style="width:${Math.min(100,data.minutes/data.goal*100)}%"></i></div><div class="row"><span class="small muted">Continue ta progression</span><button class="primary" onclick="setTab('courses')">Reprendre →</button></div></div>
+ <div class="section-title">Explorer LUGHA</div><div class="grid2">
+ <button class="tile" onclick="setTab('courses')">📚<strong>Mes cours</strong><span>Leçons organisées par thème</span></button>
+ <button class="tile" onclick="setTab('practice')">✦<strong>Entraînement</strong><span>Teste ce que tu as appris</span></button>
+ <button class="tile" onclick="setTab('dictionary')">⌕<strong>Dictionnaire</strong><span>Recherche et favoris</span></button>
+ <button class="tile" onclick="exam()">◎<strong>Mode examen</strong><span>10 questions pour te tester</span></button>
+ </div>
+ <div class="panel"><b>Conseil du jour</b><p class="muted small">Lis les mots à voix haute, puis essaie de les réutiliser dans une phrase. La régularité compte plus que la vitesse.</p></div>`;
+}
+function courses(){let ls=lessons[data.lang];document.getElementById("view").innerHTML=`<div class="section-title">Parcours de cours</div><p class="muted small">Choisis une leçon. Chaque mot peut être ajouté à tes révisions.</p><div class="row"><button class="secondary" onclick="switchLang('kabyle')">Kabyle</button><button class="secondary" onclick="switchLang('darija')">Darija</button></div>${ls.map((l,i)=>`<div class="lesson"><div class="row"><span class="pill">${l.level}</span><span class="progress">${l.words.length} mots</span></div><h3>${l.title}</h3><button class="secondary" onclick="openLesson(${i})">Ouvrir la leçon →</button></div>`).join("")}`}
+function switchLang(l){data.lang=l;save();courses()}
+function openLesson(i){let l=lessons[data.lang][i];document.getElementById("view").innerHTML=`<button class="ghost" onclick="courses()">← Retour aux cours</button><div class="section-title">${l.title}</div><p class="muted small">${l.level} · ${l.words.length} expressions</p>${l.words.map((w,j)=>{let id=data.lang+"-"+i+"-"+j;return `<div class="lesson"><div class="row"><div class="word">${w[0]}</div><button class="ghost" onclick="favorite('${id}')">${data.favorites.includes(id)?"♥":"♡"}</button></div><div>${w[1]}</div><button class="ghost small" onclick="markKnown('${id}')">${data.known.includes(id)?"✓ Appris":"Marquer comme appris"}</button></div>`}).join("")}<button class="primary" onclick="finishLesson(${i})">Terminer la leçon</button>`}
+function favorite(id){data.favorites=data.favorites.includes(id)?data.favorites.filter(x=>x!==id):[...data.favorites,id];save();let active=document.querySelector(".section-title");if(active){let idx=lessons[data.lang].findIndex(x=>x.title===active.textContent);if(idx>=0)openLesson(idx)}}
+function markKnown(id){if(!data.known.includes(id))data.known.push(id);save();let p=id.split("-");openLesson(+p[1])}
+function finishLesson(i){let today=new Date().toDateString();if(data.last!==today){data.streak++;data.last=today}data.minutes+=5;data.done.push(data.lang+"-"+i);save();document.getElementById("view").innerHTML=`<div class="panel" style="text-align:center;padding:30px"><div style="font-size:42px">🌸</div><h2>Bravo, leçon terminée !</h2><p class="muted">5 minutes ajoutées à ton suivi.</p><button class="primary" onclick="setTab('home')">Retour à l’accueil</button></div>`}
+let quiz={items:[],n:0,score:0,mode:"practice"};
+function startQuiz(mode="practice"){let all=words();quiz.items=[...all].sort(()=>Math.random()-.5).slice(0,10);quiz.n=0;quiz.score=0;quiz.mode=mode;showQuestion()}
+function showQuestion(){if(quiz.n>=quiz.items.length){data.minutes+=5;save();document.getElementById("view").innerHTML=`<div class="panel" style="text-align:center;padding:25px"><div style="font-size:38px">🏆</div><h2>Entraînement terminé</h2><div class="word">${quiz.score}/${quiz.items.length}</div><p class="muted">Bon travail ! Recommence pour progresser.</p><button class="primary" onclick="startQuiz()">Recommencer</button></div>`;return}
+let q=quiz.items[quiz.n],all=words(),opts=[q.fr,...all.filter(x=>x.fr!==q.fr).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.fr)].sort(()=>Math.random()-.5);
+document.getElementById("view").innerHTML=`<button class="ghost" onclick="setTab('practice')">← Quitter</button><div class="row"><span class="pill">${quiz.mode==="exam"?"Mode examen":"Entraînement"}</span><span class="progress">${quiz.n+1}/10</span></div><div class="bar"><i style="width:${quiz.n*10}%"></i></div><div class="panel"><div class="muted small">Que signifie cette expression ?</div><div class="word" style="margin:15px 0">${q.native}</div>${data.lang==="darija"?"<div class='arabic'>"+q.native+"</div>":""}</div><div id="answers">${opts.map(o=>`<button class="choice" onclick="answer(this,${JSON.stringify(o).replace(/"/g,'&quot;')},${JSON.stringify(q.fr).replace(/"/g,'&quot;')})">${o}</button>`).join("")}</div><p id="feedback" class="small muted"></p><button id="next" class="primary hidden" onclick="quiz.n++;showQuestion()">Suivant →</button>`}
+function answer(btn,val,correct){document.querySelectorAll(".choice").forEach(b=>b.disabled=true);if(val===correct){btn.classList.add("correct");quiz.score++;document.getElementById("feedback").textContent="Exactement ! ✨"}else{btn.classList.add("wrong");document.getElementById("feedback").textContent="La bonne réponse : "+correct}document.getElementById("next").classList.remove("hidden")}
+function practice(){document.getElementById("view").innerHTML=`<div class="section-title">Entraînement</div><p class="muted small">Des exercices courts pour ancrer le vocabulaire.</p><div class="panel"><div style="font-size:28px">✦</div><h3>Quiz de vocabulaire</h3><p class="muted small">10 questions à choix multiples, tirées de tes cours.</p><button class="primary" onclick="startQuiz()">Commencer</button></div><div class="panel"><div style="font-size:28px">◎</div><h3>Mode examen</h3><p class="muted small">Une série de 10 questions sans aide.</p><button class="secondary" onclick="exam()">Lancer l’examen</button></div><div class="panel"><h3>Réviser mes favoris</h3><p class="muted small">${data.favorites.length} expression(s) enregistrée(s).</p><button class="secondary" onclick="reviewFavorites()">Réviser</button></div>`}
+function exam(){startQuiz("exam")}
+function reviewFavorites(){let all=words().filter(w=>data.favorites.includes(data.lang+"-"+w.li+"-"+w.wi));if(!all.length){alert("Ajoute d’abord des favoris dans tes leçons.");return}quiz.items=all.sort(()=>Math.random()-.5).slice(0,10);quiz.n=0;quiz.score=0;quiz.mode="favoris";showQuestion()}
+function dictionary(){let all=words();document.getElementById("view").innerHTML=`<div class="section-title">Mon dictionnaire</div><input class="field" id="search" placeholder="Rechercher un mot ou sa traduction…" oninput="searchWords()"><div class="row"><button class="secondary" onclick="renderDict('all')">Tout</button><button class="secondary" onclick="renderDict('fav')">♥ Favoris</button><button class="secondary" onclick="renderDict('known')">✓ Appris</button></div><div id="dictResults"></div>`;renderDict("all")}
+function renderDict(mode){let all=words().filter(w=>mode==="fav"?data.favorites.includes(data.lang+"-"+w.li+"-"+w.wi):mode==="known"?data.known.includes(data.lang+"-"+w.li+"-"+w.wi):true);document.getElementById("dictResults").innerHTML=all.map(w=>`<div class="lesson"><div class="word">${w.native}</div><div>${w.fr}</div><div class="small muted">${w.lesson}</div></div>`).join("")||"<p class='muted'>Aucun résultat pour le moment.</p>"}
+function searchWords(){let q=document.getElementById("search").value.toLowerCase();let all=words().filter(w=>(w.native+" "+w.fr).toLowerCase().includes(q));document.getElementById("dictResults").innerHTML=all.map(w=>`<div class="lesson"><div class="word">${w.native}</div><div>${w.fr}</div><div class="small muted">${w.lesson}</div></div>`).join("")||"<p class='muted'>Aucun résultat.</p>"}
+function profile(){document.getElementById("view").innerHTML=`<div class="section-title">Mon profil</div><div class="panel"><label class="small muted">Ton prénom (facultatif)</label><input class="field" id="name" value="${data.name}" placeholder="Comment t’appeler ?"><label class="small muted">Objectif quotidien</label><select class="field" id="goal"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select><label class="small muted">Parcours affiché en premier</label><select class="field" id="lang"><option value="kabyle">Kabyle — Tizi-Ouzou</option><option value="darija">Darija — Maroc</option></select><button class="primary" onclick="saveProfile()">Enregistrer</button></div><div class="panel"><h3>Mes statistiques</h3><p>${data.known.length} mots marqués comme appris</p><p>${data.done.length} leçons terminées</p><p>${data.minutes} minutes suivies</p></div><div class="panel"><h3>À propos de LUGHA</h3><p class="muted small">LUGHA est ton carnet d’apprentissage personnel. Les données sont sauvegardées sur cet appareil dans ton navigateur.</p><p class="muted small">Les mots et expressions peuvent varier selon les régions et les familles. Pour le kabyle, les formulations proposées sont des bases à vérifier auprès de locuteurs natifs.</p><button class="ghost" onclick="if(confirm('Effacer toutes tes données sur cet appareil ?')){localStorage.removeItem('lughaData');location.reload()}">Réinitialiser mes données</button></div>`;document.getElementById("goal").value=data.goal;document.getElementById("lang").value=data.lang}
+function saveProfile(){data.name=document.getElementById("name").value;data.goal=+document.getElementById("goal").value;data.lang=document.getElementById("lang").value;save();home()}
+refreshStats();home();
+</script></body></html>
